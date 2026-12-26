@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import DaftarTulisan from '../components/DaftarTulisan.astro';
+import { getPosts } from '../data/posts';
+import { site } from '../data/site';
+const posts = (await getPosts()).slice(0, 5);
+const url = new URL('/', Astro.site).href;
+---
+<Base jsonLd={{ '@type': 'ProfilePage', url, inLanguage: 'id', mainEntity: { '@type': 'Person', name: site.name, url, sameAs: [site.github] } }}>
+  <section class="hero band">
+    <div>
+      <h1>Halo, saya {site.name}</h1>
+      <p>Tempat saya menulis dan mencatat perjalanan kerja.</p>
+      <p class="links"><a href="/blog/">Baca blog</a><a href="/pekerjaan/">Lihat riwayat pekerjaan</a></p>
+    </div>
+    <svg viewBox="0 0 520 340" aria-hidden="true">
+      <path class="rail b" d="M60 270H120L250 140H540" />
+      <path class="rail a" d="M50 90H90L270 270H540" />
+      <g class="stop"><circle cx="50" cy="90" r="17" /><circle cx="180" cy="180" r="17" /><circle cx="390" cy="270" r="17" /><circle cx="60" cy="270" r="17" /><circle cx="350" cy="140" r="17" /><circle cx="460" cy="140" r="17" /></g>
+    </svg>
+  </section>
+  <section class="band">
+    <h2>Tulisan terbaru</h2>
+    <DaftarTulisan posts={posts} />
+  </section>
+</Base>

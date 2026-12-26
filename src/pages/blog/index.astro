@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import DaftarTulisan from '../../components/DaftarTulisan.astro';
+import { getPosts } from '../../data/posts';
+import { site } from '../../data/site';
+const posts = await getPosts();
+---
+<Base title="Blog" description={`Semua tulisan di blog ${site.name}.`}>
+  <section class="band">
+    <h1>Blog</h1>
+    <DaftarTulisan posts={posts} />
+  </section>
+</Base>

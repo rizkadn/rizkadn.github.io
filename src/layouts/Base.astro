@@ -1,0 +1,65 @@
+---
+import { Font } from 'astro:assets';
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  modified?: Date;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description = site.description, type = 'website', published, modified, noindex = false, jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: blog dan riwayat pekerjaan`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+const nav = [['/blog/', 'Blog'], ['/pekerjaan/', 'Riwayat pekerjaan']];
+// Karakter "<" di-escape agar isi tulisan tidak bisa menutup tag script.
+const ld = jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <Font cssVariable="--font-figtree" preload />
+    {ld && <script is:inline type="application/ld+json" set:html={ld} />}
+  </head>
+  <body>
+    <a class="skip" href="#isi">Langsung ke isi</a>
+    <header class="top band">
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="Utama">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="isi"><slot /></main>
+    <footer class="foot band">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span><a href={site.github} rel="me">GitHub</a> <a href="/rss.xml">RSS</a></span>
+    </footer>
+  </body>
+</html>
