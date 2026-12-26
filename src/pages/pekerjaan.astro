@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Ikon from '../components/Ikon.astro';
 import { pekerjaan } from '../data/pekerjaan';
 import { site } from '../data/site';
 const bulan = (v: string) =>
@@ -11,10 +12,12 @@ const bulan = (v: string) =>
     <ol class="jobs">
       {pekerjaan.map((p) => (
         <li>
-          <h2 lang="en">{p.posisi}</h2>
-          <p class="meta" lang="en">{p.perusahaan} · {p.jenis}</p>
-          <p class="meta"><time datetime={p.mulai}>{bulan(p.mulai)}</time> – {p.selesai ? <time datetime={p.selesai}>{bulan(p.selesai)}</time> : 'sekarang'}</p>
-          <p class="meta" lang="en">{p.lokasi}</p>
+          <div>
+            <h2 lang="en">{p.posisi}</h2>
+            <p class="with-icon" lang="en"><Ikon nama="gedung" /><span>{p.perusahaan} · {p.jenis}</span></p>
+            <p class="with-icon"><Ikon nama="kalender" /><span><time datetime={p.mulai}>{bulan(p.mulai)}</time> – {p.selesai ? <time datetime={p.selesai}>{bulan(p.selesai)}</time> : 'sekarang'}</span></p>
+            <p class="with-icon" lang="en"><Ikon nama="lokasi" /><span>{p.lokasi}</span></p>
+          </div>
           {p.detail && (p.detail.length === 1
             ? <p lang="en">{p.detail[0]}</p>
             : <ul lang="en">{p.detail.map((d) => <li>{d}</li>)}</ul>)}

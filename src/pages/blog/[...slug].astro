@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tanggal from '../../components/Tanggal.astro';
+import Ikon from '../../components/Ikon.astro';
 import { getPosts } from '../../data/posts';
 import { site } from '../../data/site';
 
@@ -33,7 +34,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 >
   <article class="band prose">
     <h1>{title}</h1>
-    <p class="meta"><Tanggal date={pubDate} />{updatedDate && <> · diperbarui <Tanggal date={updatedDate} /></>}</p>
+    <p class="meta"><span class="with-icon"><Ikon nama="kalender" /><span><Tanggal date={pubDate} />{updatedDate && <> · diperbarui <Tanggal date={updatedDate} /></>}</span></span></p>
     <Content />
     <p><a href="/blog/">Semua tulisan</a></p>
   </article>

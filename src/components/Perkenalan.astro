@@ -1,0 +1,64 @@
+---
+import Ikon from './Ikon.astro';
+import { pekerjaan } from '../data/pekerjaan';
+const sejak = pekerjaan.at(-1)!.mulai.slice(0, 4);
+const keahlian = [
+  { ikon: 'papan', nama: 'Agile dan Scrum', isi: 'Memandu Daily Scrum, sprint planning, sprint review, dan retrospective.' },
+  { ikon: 'target', nama: 'Manajemen proyek', isi: 'Menyusun rencana, lalu memantau jadwal, biaya, dan risiko.' },
+  { ikon: 'dokumen', nama: 'Analisis bisnis', isi: 'Menyusun MRD dan PRD dengan prioritas fitur yang jelas.' },
+  { ikon: 'basisdata', nama: 'Latar teknis', isi: 'VB.Net, SQL Server, IBM DB2, dan migrasi basis data.' },
+] as const;
+---
+<section class="intro band">
+  <div>
+    <h2>Scrum Master dan IT Project Manager</h2>
+    <p>Sejak {sejak} saya bekerja di bidang teknologi informasi. Saya mulai sebagai konsultan teknis, lalu memandu tim dan proyek di perbankan, pembiayaan, dan otomotif.</p>
+    <ul class="facts">
+      <li><Ikon nama="kalender" ukuran={26} />Sejak {sejak}</li>
+      <li><Ikon nama="tas" ukuran={26} />{pekerjaan.length} posisi</li>
+      <li><Ikon nama="lokasi" ukuran={26} />Jakarta, Indonesia</li>
+    </ul>
+  </div>
+  <svg class="art" viewBox="0 0 560 420" aria-hidden="true">
+    <ellipse cx="285" cy="372" rx="262" ry="22" fill="#e0b400" />
+    <g class="ink">
+      <path fill="#111114" d="M112 128L424 116 432 326 118 332Z" />
+      <path fill="#0a15df" d="M127 143L410 132 417 311 132 317Z" />
+      <path fill="#f7f7f5" d="M70 332L478 324 506 362Q508 372 494 373L58 380Q42 380 46 368Z" />
+      <path d="M232 347L330 345 336 359 228 361Z" />
+    </g>
+    <g stroke="#f7f7f5" stroke-width="3" fill="none"><path d="M222 150L226 303M318 146L322 300" /></g>
+    <g stroke="#111114" stroke-width="4" stroke-linejoin="round">
+      <path fill="#ffd52e" d="M146 160L204 157 206 200 148 203Z" />
+      <path fill="#f7f7f5" d="M149 218L206 216 208 259 150 261Z" />
+      <path fill="#f7f7f5" d="M243 157L300 154 302 197 245 200Z" />
+      <path fill="#2fd191" d="M337 153L394 151 396 194 339 196Z" />
+      <path fill="#2fd191" d="M340 211L396 209 398 251 342 254Z" />
+      <path fill="none" stroke-width="6" stroke-linecap="round" d="M354 173L363 182 380 164M357 231L366 240 383 222" />
+    </g>
+    <g class="ink">
+      <path fill="#f7f7f5" d="M462 268L530 266 524 350Q520 362 496 362 474 362 470 350Z" />
+      <path fill="none" d="M528 286Q556 284 552 308 548 332 525 330M480 250Q470 236 482 224 492 212 482 198M508 250Q498 236 510 224 520 212 510 198" />
+    </g>
+    <g class="ink">
+      <path fill="#2fd191" d="M44 250Q8 214 18 176 54 190 58 250ZM54 250Q50 190 82 160 104 206 66 252Z" />
+      <path fill="#f7f7f5" d="M14 252L100 249 90 336Q88 344 78 344L38 346Q28 346 26 338Z" />
+    </g>
+    <g>
+      <path class="ink" fill="#f7f7f5" d="M196 14L372 8Q386 8 387 22L389 72Q389 86 375 87L300 90 276 118 270 91 200 93Q186 93 185 80L183 30Q183 15 196 14Z" />
+      <text x="287" y="63" transform="rotate(-2 287 50)">HALO!</text>
+    </g>
+  </svg>
+</section>
+<section class="band">
+  <h2>Yang saya kerjakan</h2>
+  <ul class="skills">
+    {keahlian.map((k) => (
+      <li>
+        <span class="note"><Ikon nama={k.ikon} ukuran={52} /></span>
+        <h3>{k.nama}</h3>
+        <p>{k.isi}</p>
+      </li>
+    ))}
+  </ul>
+</section>

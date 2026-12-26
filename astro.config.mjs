@@ -7,13 +7,30 @@ export default defineConfig({
   integrations: [sitemap()],
   fonts: [
     {
+      // Paket variable dipakai karena judul butuh sumbu lebar (wdth 125).
+      provider: fontProviders.local(),
+      name: 'Archivo',
+      cssVariable: '--font-judul',
+      fallbacks: ['Arial Black', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['./node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'],
+            weight: '100 900',
+            stretch: '62% 125%',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+    {
       provider: fontProviders.fontsource(),
-      name: 'Figtree',
-      cssVariable: '--font-figtree',
-      weights: ['400 800'],
+      name: 'Solway',
+      cssVariable: '--font-teks',
+      weights: [400, 700],
       styles: ['normal'],
       subsets: ['latin'],
-      fallbacks: ['system-ui', 'sans-serif'],
+      fallbacks: ['Rockwell', 'serif'],
     },
   ],
 });

@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import Ikon from '../components/Ikon.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 
@@ -43,7 +44,9 @@ const ld = jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonL
     <meta name="twitter:card" content="summary_large_image" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
-    <Font cssVariable="--font-figtree" preload />
+    <Font cssVariable="--font-judul" preload />
+    <Font cssVariable="--font-teks" preload />
+    <meta name="theme-color" content="#0a15df" />
     {ld && <script is:inline type="application/ld+json" set:html={ld} />}
   </head>
   <body>
@@ -59,7 +62,7 @@ const ld = jsonLd && JSON.stringify({ '@context': 'https://schema.org', ...jsonL
     <main id="isi"><slot /></main>
     <footer class="foot band">
       <span>© {new Date().getFullYear()} {site.name}</span>
-      <span><a href={site.github} rel="me">GitHub</a> <a href="/rss.xml">RSS</a></span>
+      <span><a href={site.github} rel="me"><Ikon nama="kode" />GitHub</a> <a href="/rss.xml"><Ikon nama="rss" />RSS</a></span>
     </footer>
   </body>
 </html>

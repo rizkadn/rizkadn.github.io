@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Ikon from './Ikon.astro';
 import Tanggal from './Tanggal.astro';
 interface Props { posts: CollectionEntry<'blog'>[] }
 const { posts } = Astro.props;
@@ -8,7 +9,7 @@ const { posts } = Astro.props;
   <ul class="posts">
     {posts.map((post) => (
       <li>
-        <Tanggal date={post.data.pubDate} />
+        <span class="with-icon"><Ikon nama="kalender" /><Tanggal date={post.data.pubDate} /></span>
         <div>
           <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a>{post.data.draft && ' (draf)'}</h3>
           <p>{post.data.description}</p>

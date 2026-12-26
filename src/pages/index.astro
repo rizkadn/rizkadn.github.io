@@ -1,26 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import DaftarTulisan from '../components/DaftarTulisan.astro';
+import Ikon from '../components/Ikon.astro';
+import Perkenalan from '../components/Perkenalan.astro';
 import { getPosts } from '../data/posts';
+import { pekerjaan } from '../data/pekerjaan';
 import { site } from '../data/site';
 const posts = (await getPosts()).slice(0, 5);
+const terbaru = pekerjaan.slice(0, 3);
 const url = new URL('/', Astro.site).href;
 ---
 <Base jsonLd={{ '@type': 'ProfilePage', url, inLanguage: 'id', mainEntity: { '@type': 'Person', name: site.name, url, sameAs: [site.github] } }}>
-  <section class="hero band">
-    <div>
-      <h1>Halo, saya {site.name}</h1>
-      <p>Tempat saya menulis dan mencatat perjalanan kerja.</p>
-      <p class="links"><a href="/blog/">Baca blog</a><a href="/pekerjaan/">Lihat riwayat pekerjaan</a></p>
-    </div>
-    <svg viewBox="0 0 520 340" aria-hidden="true">
-      <path class="rail b" d="M60 270H120L250 140H540" />
-      <path class="rail a" d="M50 90H90L270 270H540" />
-      <g class="stop"><circle cx="50" cy="90" r="17" /><circle cx="180" cy="180" r="17" /><circle cx="390" cy="270" r="17" /><circle cx="60" cy="270" r="17" /><circle cx="350" cy="140" r="17" /><circle cx="460" cy="140" r="17" /></g>
+  <section class="hero band center">
+    <h1>Halo, saya {site.name}</h1>
+    <p>Tempat saya menulis dan mencatat perjalanan kerja.</p>
+    <p class="links"><a href="/blog/"><Ikon nama="pena" />Baca blog</a><a href="/pekerjaan/"><Ikon nama="tas" />Lihat riwayat pekerjaan</a></p>
+    <svg class="board" viewBox="0 0 1100 400" aria-hidden="true">
+      <g transform="translate(205 205) rotate(-6)">
+        <path d="M-118 -112L116 -118 120 78Q104 112 72 116L-114 118Z" fill="#ffd52e" />
+        <path class="ink" d="M-118 -112L116 -118 120 78Q104 112 72 116L-114 118ZM120 78Q92 74 80 82 80 100 72 116M-62 34H46M-62 62H14" />
+        <text y="-22">RENCANA</text>
+      </g>
+      <g transform="translate(550 196) rotate(3)">
+        <path d="M-120 -116L118 -112 116 80Q102 110 70 118L-116 114Z" fill="#f7f7f5" />
+        <path class="ink" d="M-120 -116L118 -112 116 80Q102 110 70 118L-116 114ZM116 80Q90 76 78 84 78 102 70 118M-62 34H46M-62 62H14" />
+        <text y="-22">PROSES</text>
+      </g>
+      <g transform="translate(895 205) rotate(-3)">
+        <path d="M-116 -118L120 -114 118 78Q104 112 72 118L-120 116Z" fill="#2fd191" />
+        <path class="ink" d="M-116 -118L120 -114 118 78Q104 112 72 118L-120 116ZM118 78Q92 76 80 84 80 102 72 118" />
+        <path class="ink" d="M-40 46L-12 74 44 14" style="stroke-width:13" />
+        <text y="-22">SELESAI</text>
+      </g>
+      <g class="ink">
+        <path d="M345 214Q378 176 412 204M396 186L414 205 390 213" />
+        <path d="M690 196Q722 232 756 204M735 201L758 202 751 224" />
+      </g>
     </svg>
   </section>
+  <Perkenalan />
   <section class="band">
     <h2>Tulisan terbaru</h2>
     <DaftarTulisan posts={posts} />
+  </section>
+  <section>
+    <h2 class="tiles-title">Riwayat pekerjaan</h2>
+    <div class="tiles" lang="en">
+      {terbaru.map((p) => (
+        <a class="tile" href="/pekerjaan/">
+          <h3>{p.posisi}</h3>
+          <Ikon nama="panah" ukuran={44} />
+          <p>{p.perusahaan}<br />{p.mulai.slice(0, 4)} – {p.selesai ? p.selesai.slice(0, 4) : <span lang="id">sekarang</span>}</p>
+        </a>
+      ))}
+    </div>
   </section>
 </Base>
