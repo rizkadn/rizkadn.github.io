@@ -1,26 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ikon from '../components/Ikon.astro';
-import { pekerjaan } from '../data/pekerjaan';
+import { idPekerjaan, pekerjaan } from '../data/pekerjaan';
 import { site } from '../data/site';
 const bulan = (v: string) =>
   new Date(`${v}-01T00:00:00Z`).toLocaleDateString('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Bulan awal dan akhir sama-sama dihitung, seperti di LinkedIn.
+const durasi = (mulai: string, selesai: string) => {
+  const [a, b] = [mulai, selesai].map((v) => Number(v.slice(0, 4)) * 12 + Number(v.slice(5)));
+  const n = b - a + 1;
+  return [n >= 12 && `${Math.floor(n / 12)} tahun`, n % 12 && `${n % 12} bulan`].filter(Boolean).join(' ');
+};
 ---
 <Base title="Riwayat pekerjaan" description={`Riwayat pekerjaan ${site.name}: posisi, perusahaan, dan hasil kerja.`}>
+  <section class="intro page band">
+    <div>
+      <h1>Riwayat pekerjaan</h1>
+      <p>{pekerjaan.length} posisi sejak {pekerjaan.at(-1)!.mulai.slice(0, 4)}, dari konsultan teknis sampai Scrum Master.</p>
+    </div>
+    <svg class="art" viewBox="0 0 560 330" aria-hidden="true">
+      <ellipse cx="280" cy="308" rx="262" ry="16" fill="#e0b400" />
+      <g class="ink">
+        <path fill="#f7f7f5" d="M176 240L290 237 292 304 178 306Z" />
+        <path fill="#ff9ec4" d="M290 184L402 181 405 302 292 304Z" />
+        <path fill="#2fd191" d="M402 124L516 121 520 299 405 302Z" />
+        <path fill="none" d="M460 120L456 16" />
+        <path fill="#0a15df" d="M456 18Q484 4 508 18 528 28 548 18L550 70Q528 82 508 70 484 58 458 72Z" />
+        <path fill="none" d="M70 206L69 184Q69 174 80 174L116 173Q126 173 126 183L127 205" />
+        <path fill="#0a15df" d="M26 208L168 204Q176 204 176 213L179 294Q179 304 169 304L32 307Q22 307 22 297L18 218Q18 208 26 208Z" />
+        <path fill="none" d="M20 248Q98 272 177 244" />
+        <path fill="#ffd52e" d="M87 248L111 247 112 272 88 273Z" />
+        <path fill="none" d="M196 200Q214 164 250 166M238 152L254 166 240 180M308 144Q326 108 362 108M350 94L366 108 352 122" />
+      </g>
+      <path d="M484 40L496 52 518 30" fill="none" stroke="#f7f7f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </section>
   <section class="band">
-    <h1>Riwayat pekerjaan</h1>
     <ol class="jobs">
       {pekerjaan.map((p) => (
-        <li>
-          <div>
+        <li id={idPekerjaan(p)} class:list={{ solo: !p.detail }}>
+          <div class="who">
             <h2 lang="en">{p.posisi}</h2>
-            <p class="with-icon" lang="en"><Ikon nama="gedung" /><span>{p.perusahaan} · {p.jenis}</span></p>
-            <p class="with-icon"><Ikon nama="kalender" /><span><time datetime={p.mulai}>{bulan(p.mulai)}</time> – {p.selesai ? <time datetime={p.selesai}>{bulan(p.selesai)}</time> : 'sekarang'}</span></p>
+            <p class="with-icon" lang="en"><Ikon nama="gedung" /><span>{p.perusahaan} <span class="utuh">· {p.jenis}</span></span></p>
+            <p class="with-icon"><Ikon nama="kalender" /><span><time datetime={p.mulai}>{bulan(p.mulai)}</time> – {p.selesai ? <><time datetime={p.selesai}>{bulan(p.selesai)}</time> <span class="utuh">({durasi(p.mulai, p.selesai)})</span></> : 'sekarang'}</span></p>
             <p class="with-icon" lang="en"><Ikon nama="lokasi" /><span>{p.lokasi}</span></p>
           </div>
-          {p.detail && (p.detail.length === 1
-            ? <p lang="en">{p.detail[0]}</p>
-            : <ul lang="en">{p.detail.map((d) => <li>{d}</li>)}</ul>)}
+          {p.detail && (
+            <div class="what" lang="en">
+              {p.detail.length === 1 ? <p>{p.detail[0]}</p> : <ul>{p.detail.map((d) => <li>{d}</li>)}</ul>}
+            </div>
+          )}
         </li>
       ))}
     </ol>

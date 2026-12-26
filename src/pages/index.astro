@@ -4,7 +4,7 @@ import DaftarTulisan from '../components/DaftarTulisan.astro';
 import Ikon from '../components/Ikon.astro';
 import Perkenalan from '../components/Perkenalan.astro';
 import { getPosts } from '../data/posts';
-import { pekerjaan } from '../data/pekerjaan';
+import { idPekerjaan, pekerjaan } from '../data/pekerjaan';
 import { site } from '../data/site';
 const posts = (await getPosts()).slice(0, 5);
 const terbaru = pekerjaan.slice(0, 3);
@@ -47,10 +47,10 @@ const url = new URL('/', Astro.site).href;
     <h2 class="tiles-title">Riwayat pekerjaan</h2>
     <div class="tiles" lang="en">
       {terbaru.map((p) => (
-        <a class="tile" href="/pekerjaan/">
+        <a class="tile" href={`/pekerjaan/#${idPekerjaan(p)}`}>
           <h3>{p.posisi}</h3>
-          <Ikon nama="panah" ukuran={44} />
           <p>{p.perusahaan}<br />{p.mulai.slice(0, 4)} – {p.selesai ? p.selesai.slice(0, 4) : <span lang="id">sekarang</span>}</p>
+          <Ikon nama="panah" ukuran={40} />
         </a>
       ))}
     </div>

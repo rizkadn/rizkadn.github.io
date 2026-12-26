@@ -168,3 +168,7 @@ export const pekerjaan: Pekerjaan[] = [
     ],
   },
 ];
+
+/** Jangkar halaman, misalnya /pekerjaan/#altrovis-2020-08 */
+export const idPekerjaan = (p: Pekerjaan) =>
+  `${p.perusahaan.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${p.mulai}`;

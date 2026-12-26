@@ -6,8 +6,25 @@ import { site } from '../../data/site';
 const posts = await getPosts();
 ---
 <Base title="Blog" description={`Semua tulisan di blog ${site.name}.`}>
+  <section class="intro page mint band">
+    <div>
+      <h1>Blog</h1>
+      <p>Semua tulisan saya, dari yang terbaru.</p>
+    </div>
+    <svg class="art" viewBox="0 0 560 330" aria-hidden="true">
+      <ellipse cx="280" cy="302" rx="250" ry="16" fill="#1fae76" />
+      <g class="ink">
+        <path fill="#0a15df" d="M70 66L494 54 506 288 74 300Z" />
+        <path fill="#f7f7f5" d="M88 52Q190 24 282 62L288 284Q196 250 92 278Z" />
+        <path fill="#f7f7f5" d="M282 62Q374 22 478 44L488 270Q384 250 288 284Z" />
+        <path fill="none" d="M120 96Q190 80 250 100M122 132Q192 116 252 136M124 168Q194 152 220 160M318 98Q380 78 444 84" />
+        <path fill="#ffd52e" d="M322 128L446 116 452 206 328 218Z" />
+        <path fill="#ff9ec4" d="M470 26L502 46 398 212 360 232 364 190Z" />
+        <path fill="none" d="M364 190L398 212M452 54L484 74" />
+      </g>
+    </svg>
+  </section>
   <section class="band">
-    <h1>Blog</h1>
     <DaftarTulisan posts={posts} />
   </section>
 </Base>
